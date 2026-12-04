@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Red and black theme tokens. Use these names for every theme colour; never hardcode theme hex values in layouts or code.
+     Category colours (Ui.PALETTE, the seed categories in FocusDatabase) are user data stored in the database, not theme
+     tokens, and bg_dot.xml is plain white because it is always tinted in code. -->
+<resources>
+    <color name="bg">#0D0D0D</color>
+    <color name="surface">#1A1A1A</color>
+    <color name="surface_high">#242424</color>
+    <color name="border">#2E2E2E</color>
+    <color name="text">#F2F2F2</color>
+    <color name="text_muted">#A0A0A0</color>
+    <color name="accent">#D32F2F</color>
+    <color name="accent_hover">#FF4444</color>
+    <color name="accent_dim">#3A1416</color>
+    <color name="danger">#FF6B6B</color>
+</resources>

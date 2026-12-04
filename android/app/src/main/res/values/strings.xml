@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pomodoro Focus</string>
+
+    <string name="nav_timer">Timer</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_targets">Targets</string>
+
+    <!-- Timer -->
+    <string name="focus">Focus</string>
+    <string name="zero_clock" translatable="false">00:00:00</string>
+    <string name="tap_to_start">Tap to start</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="choose_category">What are you focusing on?</string>
+    <string name="today">Today</string>
+    <string name="by_category">By category</string>
+    <string name="of_target">%1$s of %2$s</string>
+    <string name="no_target_value">%1$s (no target)</string>
+    <string name="goal_reached">Daily goal reached</string>
+    <string name="goal_eta">Nonstop from now: goal reached at %1$s</string>
+    <string name="goal_eta_too_late">%1$s left: not reachable today</string>
+    <string name="session_saved">Saved %1$s</string>
+    <string name="session_too_short">Under 1 minute, not saved</string>
+    <string name="no_categories">Add a category in Targets first</string>
+    <string name="nothing_yet">No focus time yet today</string>
+
+    <!-- Manual entry -->
+    <string name="add_time">Add completed time</string>
+    <string name="category">Category</string>
+    <string name="date">Date</string>
+    <string name="start_time">Start time</string>
+    <string name="any_time">Optional</string>
+    <string name="clear">Clear</string>
+    <string name="time_spent">Time spent</string>
+    <string name="add">Add</string>
+    <string name="error_no_duration">Enter how long you focused</string>
+    <string name="error_in_future">That session would end in the future</string>
+    <string name="manual_added">Added %1$s to %2$s</string>
+
+    <!-- Notification -->
+    <string name="notification_channel">Focus timer</string>
+    <string name="notification_title">Focusing: %1$s</string>
+
+    <!-- Calendar -->
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="sessions">Sessions</string>
+    <string name="no_sessions">No sessions this day</string>
+    <string name="delete_session_title">Delete this session?</string>
+    <string name="delete_session_hint">Long-press a session to delete it</string>
+    <string name="legend">Filled: goal reached · Ring: some focus</string>
+
+    <!-- Targets -->
+    <string name="targets">Targets</string>
+    <string name="daily_goal">Daily goal</string>
+    <string name="daily_goal_hint">Total focus time you aim for each day, across all categories.</string>
+    <string name="categories">Categories</string>
+    <string name="categories_hint">Tap a category to edit its name, colour and daily target.</string>
+    <string name="add_category">Add category</string>
+    <string name="edit_category">Edit category</string>
+    <string name="edit">Edit</string>
+    <string name="name">Name</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="colour">Colour</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="name_required">Enter a name</string>
+    <string name="target_label">Daily target: %1$s</string>
+    <string name="no_target">No daily target</string>
+    <string name="daily_target_input">Daily target (leave at 0 for none)</string>
+    <string name="zero_means_none">Leave at 0 for no target</string>
+    <string name="delete_category_title">Delete %1$s?</string>
+    <string name="delete_category_message">Past sessions stay in your calendar.</string>
+    <string name="cannot_delete_running">Stop the timer before deleting this category</string>
+</resources>
