@@ -21,6 +21,7 @@ import com.arismggr.pomodorofocus.data.Category;
 import com.arismggr.pomodorofocus.data.FocusDatabase;
 import com.arismggr.pomodorofocus.data.Prefs;
 import com.arismggr.pomodorofocus.timer.FocusTimer;
+import com.arismggr.pomodorofocus.timer.TimerNotification;
 import com.arismggr.pomodorofocus.util.TimeFormat;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
@@ -129,6 +130,11 @@ public class TargetsFragment extends Fragment {
                 existing.color = chosen[0];
                 existing.targetMinutes = target;
                 db.updateCategory(existing);
+                // Keep the running timer's notification in step with the new name and colour.
+                if (FocusTimer.isRunning(requireContext())
+                        && FocusTimer.getCategoryId(requireContext()) == existing.id) {
+                    TimerNotification.show(requireContext(), existing, FocusTimer.getStartMs(requireContext()));
+                }
             }
             dialog.dismiss();
             render();

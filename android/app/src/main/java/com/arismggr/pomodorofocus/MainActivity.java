@@ -60,10 +60,15 @@ public class MainActivity extends AppCompatActivity {
             show(new TimerFragment());
         }
         askForNotifications();
+    }
 
-        // Android clears notifications when the app is updated or force-stopped; put the
-        // running timer's notification back.
-        if (savedInstanceState == null && FocusTimer.isRunning(this)) {
+    @Override
+    protected void onStart() {
+        super.onStart();
+        // Android clears notifications when the app is updated or force-stopped, and on
+        // Android 14+ the user can swipe the ongoing one away; put the running timer's
+        // notification back whenever the app comes to the front.
+        if (FocusTimer.isRunning(this)) {
             Category running = FocusDatabase.get(this).getCategory(FocusTimer.getCategoryId(this));
             if (running != null) {
                 TimerNotification.show(this, running, FocusTimer.getStartMs(this));
