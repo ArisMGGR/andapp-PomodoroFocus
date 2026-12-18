@@ -1,5 +1,6 @@
 package com.arismggr.pomodorofocus.ui;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -7,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -14,6 +16,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.arismggr.pomodorofocus.R;
@@ -165,6 +168,38 @@ public class TargetsFragment extends Fragment {
             p.setMarginEnd(gap);
             row.addView(swatch, p);
         }
+
+        // Last swatch opens the full colour picker. It shows the chosen colour when that is not
+        // one of the palette colours, and a "+" otherwise.
+        boolean isCustom = true;
+        for (int color : Ui.PALETTE) {
+            if (color == chosen[0]) {
+                isCustom = false;
+                break;
+            }
+        }
+        FrameLayout custom = new FrameLayout(requireContext());
+        custom.setContentDescription(getString(R.string.custom_colour));
+        ImageView dot = new ImageView(requireContext());
+        dot.setBackgroundResource(R.drawable.bg_dot);
+        if (isCustom) {
+            Ui.tint(dot, chosen[0]);
+            custom.setBackgroundResource(R.drawable.bg_swatch_selected);
+        } else {
+            Ui.tint(dot, ContextCompat.getColor(requireContext(), R.color.surface_high));
+            dot.setImageResource(R.drawable.ic_add);
+            dot.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+            dot.setPadding(dp(4), dp(4), dp(4), dp(4));
+            dot.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.text)));
+        }
+        FrameLayout.LayoutParams dotParams = new FrameLayout.LayoutParams(size - dp(10), size - dp(10));
+        dotParams.gravity = android.view.Gravity.CENTER;
+        custom.addView(dot, dotParams);
+        custom.setOnClickListener(x -> ColorPickerDialog.show(requireContext(), chosen[0], picked -> {
+            chosen[0] = picked;
+            buildColorRow(row, chosen);
+        }));
+        row.addView(custom, new LinearLayout.LayoutParams(size, size));
     }
 
     private void confirmDelete(Category c) {

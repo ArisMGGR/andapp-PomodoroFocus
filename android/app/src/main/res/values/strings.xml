@@ -64,6 +64,12 @@
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="colour">Colour</string>
+    <string name="custom_colour">Custom colour</string>
+    <string name="hex_colour">Hex</string>
+    <string name="hue">Hue</string>
+    <string name="saturation">Saturation</string>
+    <string name="brightness">Brightness</string>
+    <string name="ok">OK</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>

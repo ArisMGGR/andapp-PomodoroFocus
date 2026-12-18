@@ -25,7 +25,7 @@ The app lives in the `android/` folder. There is no install script; build it fro
 Android Studio:
 
 1. Open Android Studio, choose **Open**, and select the `android/` folder.
-2. Let Gradle sync. It needs Android SDK 36 and JDK 17 or newer (Android Studio ships both).
+2. Let Gradle sync. It needs Android SDK 37 and JDK 17 or newer (Android Studio ships both).
 3. Connect your phone with USB debugging on, or start an emulator, and press **Run**.
 
 To get an APK file instead: **Build > Build App Bundle(s) / APK(s) > Build APK(s)**.

@@ -73,6 +73,9 @@ public class MainActivity extends AppCompatActivity {
             if (running != null) {
                 TimerNotification.show(this, running, FocusTimer.getStartMs(this));
             }
+        } else {
+            // Clear a leftover notification from a timer that is no longer running.
+            TimerNotification.cancel(this);
         }
     }
 

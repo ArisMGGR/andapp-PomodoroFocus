@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Red and black theme tokens. Use these names for every theme colour; never hardcode theme hex values in layouts or code.
-     Category colours (Ui.PALETTE, the seed categories in FocusDatabase) are user data stored in the database, not theme
+     Category colours (Ui.PALETTE, custom picks from ColorPickerDialog, the seed categories in FocusDatabase) are user data stored in the database, not theme
      tokens, and bg_dot.xml is plain white because it is always tinted in code. -->
 <resources>
     <color name="bg">#0D0D0D</color>

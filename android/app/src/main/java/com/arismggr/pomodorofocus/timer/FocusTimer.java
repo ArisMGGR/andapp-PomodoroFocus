@@ -52,6 +52,8 @@ public final class FocusTimer {
     public static long stop(Context c) {
         long start = Prefs.getRunStart(c);
         if (start <= 0) {
+            // A leftover notification can outlive its timer; its Stop button must still clear it.
+            TimerNotification.cancel(c);
             return -1;
         }
         long categoryId = Prefs.getRunCategory(c);
