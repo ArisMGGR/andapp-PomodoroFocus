@@ -33,6 +33,16 @@ final class Ui {
         bar.setProgressCompat(p, false);
     }
 
+    /** Shows the bonus as a green segment at the start of the day's bar, with a label naming it. */
+    static void showBonus(LinearProgressIndicator bar, TextView label, long bonusMs, long targetMs) {
+        // Under a minute would read "+0m".
+        int visibility = bonusMs >= 60_000 ? View.VISIBLE : View.GONE;
+        bar.setVisibility(visibility);
+        label.setVisibility(visibility);
+        setProgress(bar, bonusMs, targetMs);
+        label.setText(label.getContext().getString(R.string.previous_day_bonus, TimeFormat.duration(bonusMs)));
+    }
+
     /** "1h 20m of 2h", or "1h 20m (no target)". */
     static String ofTarget(View v, long valueMs, int targetMinutes) {
         String value = TimeFormat.duration(valueMs);

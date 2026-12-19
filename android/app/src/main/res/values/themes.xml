@@ -62,4 +62,10 @@
         <item name="indicatorTrackGapSize">0dp</item>
         <item name="trackStopIndicatorSize">0dp</item>
     </style>
+
+    <!-- Drawn on top of a Progress bar, so its own track is see-through. -->
+    <style name="Progress.Bonus">
+        <item name="trackColor">@android:color/transparent</item>
+        <item name="indicatorColor">@color/bonus</item>
+    </style>
 </resources>

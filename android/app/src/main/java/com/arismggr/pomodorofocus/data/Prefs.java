@@ -3,6 +3,10 @@ package com.arismggr.pomodorofocus.data;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import java.time.LocalDate;
+import java.util.Map;
+import java.util.TreeMap;
+
 /** Small settings and the running-timer state, kept in SharedPreferences so they survive the app being closed. */
 public final class Prefs {
 
@@ -14,6 +18,7 @@ public final class Prefs {
      */
     private static final String RUN_FILE = "pomodoro_run";
     private static final String KEY_TOTAL_TARGET = "total_target_min";
+    private static final String KEY_GOAL_HISTORY = "goal_history";
     private static final String KEY_RUN_START = "run_start_ms";
     private static final String KEY_RUN_CATEGORY = "run_category_id";
     private static final String KEY_ASKED_NOTIFICATIONS = "asked_notifications";
@@ -36,7 +41,45 @@ public final class Prefs {
     }
 
     public static void setTotalTargetMinutes(Context c, int minutes) {
-        sp(c).edit().putInt(KEY_TOTAL_TARGET, minutes).apply();
+        TreeMap<LocalDate, Integer> goals = getGoalHistory(c);
+        LocalDate today = LocalDate.now();
+        // Also drops later days, which only exist if the phone's date was moved back.
+        goals.tailMap(today, true).clear();
+        goals.put(today, minutes);
+        sp(c).edit().putInt(KEY_TOTAL_TARGET, minutes).putString(KEY_GOAL_HISTORY, formatGoals(goals)).apply();
+    }
+
+    /**
+     * The daily goal in minutes, by the day it was set; each applies until the next one. Never empty:
+     * the first call records the current goal as of today, which is also where bonuses start counting.
+     */
+    static TreeMap<LocalDate, Integer> getGoalHistory(Context c) {
+        TreeMap<LocalDate, Integer> goals = parseGoals(sp(c).getString(KEY_GOAL_HISTORY, ""));
+        if (goals.isEmpty()) {
+            goals.put(LocalDate.now(), getTotalTargetMinutes(c));
+            sp(c).edit().putString(KEY_GOAL_HISTORY, formatGoals(goals)).apply();
+        }
+        return goals;
+    }
+
+    /** "2026-12-18=240,2026-12-20=120" */
+    static String formatGoals(Map<LocalDate, Integer> goals) {
+        StringBuilder out = new StringBuilder();
+        for (Map.Entry<LocalDate, Integer> e : goals.entrySet()) {
+            out.append(out.length() > 0 ? "," : "").append(e.getKey()).append('=').append(e.getValue());
+        }
+        return out.toString();
+    }
+
+    static TreeMap<LocalDate, Integer> parseGoals(String saved) {
+        TreeMap<LocalDate, Integer> goals = new TreeMap<>();
+        if (!saved.isEmpty()) {
+            for (String entry : saved.split(",")) {
+                String[] parts = entry.split("=");
+                goals.put(LocalDate.parse(parts[0]), Integer.parseInt(parts[1]));
+            }
+        }
+        return goals;
     }
 
     /** Start time of the running timer, or 0 if no timer is running. */

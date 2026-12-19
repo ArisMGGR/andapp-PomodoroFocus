@@ -20,6 +20,7 @@
     <string name="goal_reached">Daily goal reached</string>
     <string name="goal_eta">Nonstop from now: goal reached at %1$s</string>
     <string name="goal_eta_too_late">%1$s left: not reachable today</string>
+    <string name="previous_day_bonus">+%1$s previous day bonus</string>
     <string name="session_saved">Saved %1$s</string>
     <string name="session_too_short">Under 1 minute, not saved</string>
     <string name="no_categories">Add a category in Targets first</string>

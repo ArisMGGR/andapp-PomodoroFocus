@@ -16,8 +16,8 @@ import androidx.fragment.app.Fragment;
 
 import com.arismggr.pomodorofocus.R;
 import com.arismggr.pomodorofocus.data.Category;
+import com.arismggr.pomodorofocus.data.DailyGoals;
 import com.arismggr.pomodorofocus.data.FocusDatabase;
-import com.arismggr.pomodorofocus.data.Prefs;
 import com.arismggr.pomodorofocus.timer.FocusTimer;
 import com.arismggr.pomodorofocus.util.Days;
 import com.arismggr.pomodorofocus.util.TimeFormat;
@@ -50,6 +50,8 @@ public class TimerFragment extends Fragment {
     private TextView goalReached;
     private TextView goalEta;
     private LinearProgressIndicator todayProgress;
+    private LinearProgressIndicator todayBonusProgress;
+    private TextView todayBonus;
     private LinearLayout categoryList;
 
     private boolean wasRunning;
@@ -69,6 +71,8 @@ public class TimerFragment extends Fragment {
         goalReached = v.findViewById(R.id.today_goal_reached);
         goalEta = v.findViewById(R.id.today_goal_eta);
         todayProgress = v.findViewById(R.id.today_progress);
+        todayBonusProgress = v.findViewById(R.id.today_bonus_progress);
+        todayBonus = v.findViewById(R.id.today_bonus);
         categoryList = v.findViewById(R.id.category_progress_list);
 
         // Tapping the ring only starts a session; stopping needs the button, so a stray tap
@@ -211,14 +215,18 @@ public class TimerFragment extends Fragment {
             totals.merge(FocusTimer.getCategoryId(requireContext()), live, Long::sum);
         }
 
-        long total = 0;
+        DailyGoals goals = DailyGoals.load(requireContext());
+        long focused = 0;
         for (long ms : totals.values()) {
-            total += ms;
+            focused += ms;
         }
-        int targetMin = Prefs.getTotalTargetMinutes(requireContext());
+        long bonus = goals.bonusFor(today);
+        long total = focused + bonus;
+        int targetMin = goals.minutesFor(today);
         todayTotal.setText(Ui.ofTarget(todayTotal, total, targetMin));
         Ui.setProgress(todayProgress, total, targetMin * 60_000L);
-        goalReached.setVisibility(targetMin > 0 && total >= targetMin * 60_000L ? View.VISIBLE : View.GONE);
+        Ui.showBonus(todayBonusProgress, todayBonus, bonus, targetMin * 60_000L);
+        goalReached.setVisibility(goals.isReached(today, focused) ? View.VISIBLE : View.GONE);
         renderGoalEta(total, targetMin * 60_000L);
 
         categoryList.removeAllViews();

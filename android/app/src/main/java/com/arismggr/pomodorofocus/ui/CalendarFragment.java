@@ -17,8 +17,8 @@ import androidx.fragment.app.Fragment;
 
 import com.arismggr.pomodorofocus.R;
 import com.arismggr.pomodorofocus.data.Category;
+import com.arismggr.pomodorofocus.data.DailyGoals;
 import com.arismggr.pomodorofocus.data.FocusDatabase;
-import com.arismggr.pomodorofocus.data.Prefs;
 import com.arismggr.pomodorofocus.data.Session;
 import com.arismggr.pomodorofocus.timer.FocusTimer;
 import com.arismggr.pomodorofocus.util.Days;
@@ -51,6 +51,8 @@ public class CalendarFragment extends Fragment {
     private TextView dayTitle;
     private TextView dayTotal;
     private LinearProgressIndicator dayProgress;
+    private LinearProgressIndicator dayBonusProgress;
+    private TextView dayBonus;
     private LinearLayout dayCategories;
     private LinearLayout daySessions;
     private TextView sessionsHint;
@@ -69,6 +71,8 @@ public class CalendarFragment extends Fragment {
         dayTitle = v.findViewById(R.id.day_title);
         dayTotal = v.findViewById(R.id.day_total);
         dayProgress = v.findViewById(R.id.day_progress);
+        dayBonusProgress = v.findViewById(R.id.day_bonus_progress);
+        dayBonus = v.findViewById(R.id.day_bonus);
         dayCategories = v.findViewById(R.id.day_categories);
         daySessions = v.findViewById(R.id.day_sessions);
         sessionsHint = v.findViewById(R.id.sessions_hint);
@@ -115,7 +119,7 @@ public class CalendarFragment extends Fragment {
         LocalDate first = month.atDay(1);
         LocalDate last = month.atEndOfMonth();
         Map<LocalDate, Long> totals = FocusDatabase.get(requireContext()).getDailyTotals(first, last);
-        long targetMs = Prefs.getTotalTargetMinutes(requireContext()) * 60_000L;
+        DailyGoals goals = DailyGoals.load(requireContext());
         LocalDate today = LocalDate.now();
 
         grid.removeAllViews();
@@ -133,7 +137,8 @@ public class CalendarFragment extends Fragment {
 
             long ms = totals.getOrDefault(date, 0L) + runningMs(date);
             // With no daily goal there is nothing to reach, so focus days only get the ring.
-            if (ms > 0 && targetMs > 0 && ms >= targetMs) {
+            // A bonus from the day before can reach the goal without any focus that day.
+            if (goals.isReached(date, ms)) {
                 number.setBackgroundResource(R.drawable.bg_day_met);
             } else if (ms > 0) {
                 number.setBackgroundResource(R.drawable.bg_day_partial);
@@ -184,9 +189,13 @@ public class CalendarFragment extends Fragment {
             byCategory.merge(FocusTimer.getCategoryId(requireContext()), live, Long::sum);
         }
 
-        int targetMin = Prefs.getTotalTargetMinutes(requireContext());
+        DailyGoals goals = DailyGoals.load(requireContext());
+        long bonus = goals.bonusFor(selected);
+        total += bonus;
+        int targetMin = goals.minutesFor(selected);
         dayTotal.setText(Ui.ofTarget(dayTotal, total, targetMin));
         Ui.setProgress(dayProgress, total, targetMin * 60_000L);
+        Ui.showBonus(dayBonusProgress, dayBonus, bonus, targetMin * 60_000L);
 
         LayoutInflater inflater = getLayoutInflater();
         dayCategories.removeAllViews();
