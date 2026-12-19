@@ -12,9 +12,9 @@ public final class Prefs {
 
     private static final String FILE = "pomodoro_focus";
     /**
-     * The running-timer state lives in its own file, which is excluded from backup
-     * (res/xml/backup_rules.xml, data_extraction_rules.xml): restoring it on another phone
-     * would revive a timer that has been "running" since the backup.
+     * State that belongs to this installation lives in its own file, which is excluded from backup
+     * (res/xml/backup_rules.xml, data_extraction_rules.xml): restoring it would revive a timer that
+     * has been "running" since the backup, and skip asking for the notification permission.
      */
     private static final String RUN_FILE = "pomodoro_run";
     private static final String KEY_TOTAL_TARGET = "total_target_min";
@@ -43,8 +43,6 @@ public final class Prefs {
     public static void setTotalTargetMinutes(Context c, int minutes) {
         TreeMap<LocalDate, Integer> goals = getGoalHistory(c);
         LocalDate today = LocalDate.now();
-        // Also drops later days, which only exist if the phone's date was moved back.
-        goals.tailMap(today, true).clear();
         goals.put(today, minutes);
         sp(c).edit().putInt(KEY_TOTAL_TARGET, minutes).putString(KEY_GOAL_HISTORY, formatGoals(goals)).apply();
     }
@@ -58,8 +56,27 @@ public final class Prefs {
         if (goals.isEmpty()) {
             goals.put(LocalDate.now(), getTotalTargetMinutes(c));
             sp(c).edit().putString(KEY_GOAL_HISTORY, formatGoals(goals)).apply();
+        } else if (moveLaterGoalsToToday(goals, LocalDate.now())) {
+            sp(c).edit().putString(KEY_GOAL_HISTORY, formatGoals(goals)).apply();
         }
         return goals;
+    }
+
+    /**
+     * Days after today only exist if the phone's date moved back, e.g. by flying west. The goal set
+     * last is the current one, so it applies from today.
+     *
+     * @return whether anything changed
+     */
+    static boolean moveLaterGoalsToToday(TreeMap<LocalDate, Integer> goals, LocalDate today) {
+        Map<LocalDate, Integer> later = goals.tailMap(today, false);
+        if (later.isEmpty()) {
+            return false;
+        }
+        int current = goals.lastEntry().getValue();
+        later.clear();
+        goals.put(today, current);
+        return true;
     }
 
     /** "2026-12-18=240,2026-12-20=120" */
@@ -101,10 +118,10 @@ public final class Prefs {
     }
 
     public static boolean askedNotifications(Context c) {
-        return sp(c).getBoolean(KEY_ASKED_NOTIFICATIONS, false);
+        return run(c).getBoolean(KEY_ASKED_NOTIFICATIONS, false);
     }
 
     public static void setAskedNotifications(Context c) {
-        sp(c).edit().putBoolean(KEY_ASKED_NOTIFICATIONS, true).apply();
+        run(c).edit().putBoolean(KEY_ASKED_NOTIFICATIONS, true).apply();
     }
 }

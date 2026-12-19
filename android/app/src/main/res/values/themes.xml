@@ -25,6 +25,12 @@
         <item name="android:windowLightStatusBar">false</item>
         <!-- Keep surfaces neutral black/grey instead of Material's red-tinted elevation overlay. -->
         <item name="elevationOverlayEnabled">false</item>
+        <item name="materialAlertDialogTheme">@style/AlertDialogTheme</item>
+    </style>
+
+    <!-- Dialogs shrink to fit above the keyboard, so it never covers their buttons. -->
+    <style name="AlertDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowSoftInputMode">adjustResize</item>
     </style>
 
     <style name="Text.Title" parent="TextAppearance.Material3.HeadlineMedium">

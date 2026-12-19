@@ -65,6 +65,7 @@
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="colour">Colour</string>
+    <string name="colour_value">Colour #%1$s</string>
     <string name="custom_colour">Custom colour</string>
     <string name="hex_colour">Hex</string>
     <string name="hue">Hue</string>

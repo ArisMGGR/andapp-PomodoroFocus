@@ -6,6 +6,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.arismggr.pomodorofocus.timer.FocusTimer;
 import com.arismggr.pomodorofocus.util.Days;
 
 import java.time.LocalDate;
@@ -132,16 +133,12 @@ public final class FocusDatabase extends SQLiteOpenHelper {
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
         try {
-            long from = startMs;
-            while (from < endMs) {
-                long dayEnd = Days.startOfDay(Days.dateOf(from).plusDays(1));
-                long to = Math.min(endMs, dayEnd);
+            for (long[] part : Days.splitAtMidnight(startMs, endMs, FocusTimer.MIN_SESSION_MS)) {
                 ContentValues v = new ContentValues();
                 v.put("category_id", categoryId);
-                v.put("start_ms", from);
-                v.put("end_ms", to);
+                v.put("start_ms", part[0]);
+                v.put("end_ms", part[1]);
                 db.insert("sessions", null, v);
-                from = to;
             }
             db.setTransactionSuccessful();
         } finally {

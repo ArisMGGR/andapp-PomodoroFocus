@@ -26,6 +26,7 @@ import com.arismggr.pomodorofocus.data.Prefs;
 import com.arismggr.pomodorofocus.timer.FocusTimer;
 import com.arismggr.pomodorofocus.timer.TimerNotification;
 import com.arismggr.pomodorofocus.util.TimeFormat;
+import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -98,7 +99,7 @@ public class TargetsFragment extends Fragment {
         TextInputLayout nameLayout = content.findViewById(R.id.name_layout);
         EditText name = content.findViewById(R.id.input_name);
         View duration = content.findViewById(R.id.duration);
-        LinearLayout colorRow = content.findViewById(R.id.color_row);
+        ChipGroup colorRow = content.findViewById(R.id.color_row);
 
         int[] chosen = {existing != null ? existing.color : Ui.PALETTE[categoryList.getChildCount() % Ui.PALETTE.length]};
         if (existing != null) {
@@ -144,13 +145,13 @@ public class TargetsFragment extends Fragment {
         });
     }
 
-    private void buildColorRow(LinearLayout row, int[] chosen) {
+    private void buildColorRow(ChipGroup row, int[] chosen) {
         int size = dp(36);
-        int gap = dp(6);
         row.removeAllViews();
         for (int color : Ui.PALETTE) {
             // A coloured dot, with a white ring around the selected one.
             FrameLayout swatch = new FrameLayout(requireContext());
+            swatch.setContentDescription(getString(R.string.colour_value, ColorPickerDialog.toHex(color)));
             View dot = new View(requireContext());
             dot.setBackgroundResource(R.drawable.bg_dot);
             Ui.tint(dot, color);
@@ -164,9 +165,7 @@ public class TargetsFragment extends Fragment {
                 chosen[0] = color;
                 buildColorRow(row, chosen);
             });
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(size, size);
-            p.setMarginEnd(gap);
-            row.addView(swatch, p);
+            row.addView(swatch, new ChipGroup.LayoutParams(size, size));
         }
 
         // Last swatch opens the full colour picker. It shows the chosen colour when that is not
@@ -199,7 +198,7 @@ public class TargetsFragment extends Fragment {
             chosen[0] = picked;
             buildColorRow(row, chosen);
         }));
-        row.addView(custom, new LinearLayout.LayoutParams(size, size));
+        row.addView(custom, new ChipGroup.LayoutParams(size, size));
     }
 
     private void confirmDelete(Category c) {

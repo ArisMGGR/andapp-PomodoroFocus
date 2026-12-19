@@ -82,7 +82,7 @@ public class DailyGoalsTest {
         focus(20);
         DailyGoals g = upTo(0);
         assertEquals(0, g.bonusFor(MON.plusDays(1)));
-        assertFalse(g.isReached(MON.plusDays(1), 0));
+        assertFalse(g.isReached(MON.plusDays(1), 5 * HOUR));
     }
 
     @Test
@@ -101,5 +101,14 @@ public class DailyGoalsTest {
         goals.put(MON.plusDays(3), 90);
         assertEquals(goals, Prefs.parseGoals(Prefs.formatGoals(goals)));
         assertTrue(Prefs.parseGoals("").isEmpty());
+    }
+
+    @Test
+    public void goalSetOnALaterDateAppliesFromToday() {
+        // The phone's date can move back, e.g. when flying west.
+        goals.put(MON.plusDays(2), 120);
+        assertTrue(Prefs.moveLaterGoalsToToday(goals, MON.plusDays(1)));
+        assertEquals(Map.of(MON, 240, MON.plusDays(1), 120), goals);
+        assertFalse(Prefs.moveLaterGoalsToToday(goals, MON.plusDays(1)));
     }
 }

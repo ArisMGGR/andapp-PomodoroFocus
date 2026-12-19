@@ -59,6 +59,7 @@ android/app/src/main/java/com/arismggr/pomodorofocus/
 - Data is stored only on the phone. Uninstalling the app deletes it, unless Android's
   backup restores it.
 - A session that runs past midnight is split, so each part counts towards its own day.
+  A part shorter than 1 minute is not saved.
 - The app remembers the goal of each day from the first time a version with the bonus is opened.
   Earlier days use the goal set at that moment and give no bonus.
 

@@ -8,7 +8,10 @@ import android.text.InputFilter;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.arismggr.pomodorofocus.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -39,6 +42,14 @@ final class ColorPickerDialog {
         Slider val = content.findViewById(R.id.slider_brightness);
 
         int[] color = {0xFF000000 | initialColor};
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.custom_colour)
+                .setView(content)
+                .setNegativeButton(R.string.cancel, null)
+                .setPositiveButton(R.string.ok, (d, w) -> onPicked.accept(color[0]))
+                .show();
+        Button ok = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+
         // Set while one control updates the others, so their listeners don't feed back into each other.
         boolean[] syncing = {false};
 
@@ -89,6 +100,8 @@ final class ColorPickerDialog {
 
             @Override
             public void afterTextChanged(Editable s) {
+                // With fewer digits OK would save the previous colour, not the typed one.
+                ok.setEnabled(s.length() == 6);
                 if (syncing[0] || s.length() != 6) {
                     return;
                 }
@@ -101,13 +114,6 @@ final class ColorPickerDialog {
         hex.setText(toHex(color[0]));
         syncing[0] = false;
         toSliders.run();
-
-        new MaterialAlertDialogBuilder(context)
-                .setTitle(R.string.custom_colour)
-                .setView(content)
-                .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.ok, (d, w) -> onPicked.accept(color[0]))
-                .show();
     }
 
     /** The characters of s that are hex digits, in order. */
